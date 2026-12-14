@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="RICHSONWINS — Forex market insights, trading education and AI-assisted market analysis." />
+  <title>RICHSONWINS | Trade With Clarity</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="announcement">Trade smarter. Learn continuously. Manage your risk.</div>
+  <header class="site-header">
+    <a class="brand" href="#home"><span class="brand-mark">RW</span><span>RICHSON<span class="blue">WINS</span><small>MARKET INTELLIGENCE</small></span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">☰</button>
+    <nav id="mainNav">
+      <a href="#home">Home</a><a href="#scanner">AI Scanner</a><a href="#markets">Markets</a><a href="#academy">Academy</a><a href="#about">About</a>
+      <a class="nav-cta" href="#scanner">Launch scanner <span>↗</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-glow"></div>
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span> MARKET INTELLIGENCE FOR EVERY TRADER</div>
+        <h1>See the market.<br><span>Find your edge.</span></h1>
+        <p class="hero-lead">Explore forex markets, understand price action and make more informed trading decisions with RICHSONWINS.</p>
+        <div class="hero-actions"><a class="button primary" href="#scanner">Explore AI scanner <span>→</span></a><a class="button ghost" href="#academy">Start learning</a></div>
+        <div class="hero-proof"><div class="proof-icon">✦</div><p><strong>Clarity over hype.</strong><br><span>Analysis is educational, not a promise of profit.</span></p></div>
+      </div>
+      <div class="hero-visual">
+        <div class="visual-frame"><img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=85" alt="Luxury sports car" /><div class="visual-shade"></div><div class="visual-label"><span>RICHSONWINS</span><b>DRIVE YOUR OWN EDGE.</b></div><div class="chart-float"><div class="float-top"><span>XAUUSD</span><span class="live-dot">● MARKET VIEW</span></div><div class="float-price">Gold market <span>↗</span></div><svg viewBox="0 0 300 85" role="img" aria-label="Decorative rising market chart"><defs><linearGradient id="area" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#278bff" stop-opacity=".35"/><stop offset="1" stop-color="#278bff" stop-opacity="0"/></linearGradient></defs><path d="M0 68 L22 60 39 64 56 44 75 51 91 34 111 42 130 25 148 34 168 20 187 30 206 12 224 23 244 9 263 18 282 4 300 10 L300 85 L0 85Z" fill="url(#area)"/><polyline points="0,68 22,60 39,64 56,44 75,51 91,34 111,42 130,25 148,34 168,20 187,30 206,12 224,23 244,9 263,18 282,4 300,10" fill="none" stroke="#55aaff" stroke-width="2.5"/></svg><div class="float-bottom"><span>Illustrative market visual</span><span>RICHSONWINS</span></div></div></div>
+      </div>
+      <div class="hero-bottom"><span>01 / MARKET EDUCATION</span><span>BUILT FOR THE CURIOUS TRADER</span><span>SCROLL TO EXPLORE ↓</span></div>
+    </section>
+
+    <section class="ticker-strip" aria-label="Markets covered"><span>MARKETS TO EXPLORE</span><b>XAUUSD <i>GOLD</i></b><b>EURUSD <i>EURO / USD</i></b><b>GBPUSD <i>GBP / USD</i></b><b>USDJPY <i>USD / JPY</i></b></section>
+
+    <section class="section scanner-section" id="scanner">
+      <div class="section-heading"><div><div class="eyebrow">01 — INTELLIGENT MARKET RESEARCH</div><h2>Meet your <span>AI scanner.</span></h2></div><p>Scan selected forex markets for technical conditions, then review an AI-generated explanation. Always verify the setup before trading.</p></div>
+      <div class="scanner-shell">
+        <div class="scanner-top"><div><span class="scanner-icon">✳</span><div><strong>RICHSONWINS AUTO SCANNER</strong><small>TECHNICAL MARKET ANALYSIS</small></div></div><span class="status-pill" id="scannerStatus"><i></i> SETUP REQUIRED</span></div>
+        <div class="scanner-controls"><label>MARKET<select id="marketSelect"><option value="XAU/USD">XAUUSD — Gold</option><option value="EUR/USD">EURUSD — Euro / US Dollar</option><option value="GBP/USD">GBPUSD — Pound / US Dollar</option><option value="USD/JPY">USDJPY — US Dollar / Yen</option></select></label><label>TIMEFRAME<select id="timeframeSelect"><option value="15min">15 MINUTES</option><option value="1h" selected>1 HOUR</option><option value="4h">4 HOURS</option><option value="1day">1 DAY</option></select></label><button class="button primary scan-button" id="scanButton">Scan market <span>↗</span></button></div>
+        <div class="scanner-results" id="scannerResults"><div class="empty-state"><div class="radar">◎</div><h3>Your market desk is ready.</h3><p>Choose a market and timeframe, then scan to request live data and AI-assisted analysis.</p><small>Live scanning activates after the secure API setup in the deployment guide.</small></div></div>
+        <div class="scanner-foot"><span>◈ Analysis is informational only.</span><span>Never risk money you cannot afford to lose.</span></div>
+      </div>
+      <div class="feature-grid"><article class="feature-card"><span>01</span><h3>Trend context</h3><p>Review EMA direction and momentum to understand the broader market picture.</p></article><article class="feature-card"><span>02</span><h3>Key price areas</h3><p>See estimated support and resistance zones calculated from recent candles.</p></article><article class="feature-card"><span>03</span><h3>Risk awareness</h3><p>Understand invalidation and volatility before considering any trade idea.</p></article></div>
+    </section>
+
+    <section class="section markets-section" id="markets"><div class="section-heading"><div><div class="eyebrow">02 — FOLLOW THE BIG PICTURE</div><h2>Markets worth <span>watching.</span></h2></div><p>Use the scanner to review these instruments. Market conditions change quickly and no instrument is always a good opportunity.</p></div>
+      <div class="market-grid"><article class="market-card"><div class="market-symbol">AU</div><div><h3>Gold</h3><p>XAU / USD</p></div><span class="market-arrow">↗</span></article><article class="market-card"><div class="market-symbol">€</div><div><h3>Euro / US Dollar</h3><p>EUR / USD</p></div><span class="market-arrow">↗</span></article><article class="market-card"><div class="market-symbol">£</div><div><h3>Pound / US Dollar</h3><p>GBP / USD</p></div><span class="market-arrow">↗</span></article><article class="market-card"><div class="market-symbol">¥</div><div><h3>US Dollar / Yen</h3><p>USD / JPY</p></div><span class="market-arrow">↗</span></article></div>
+    </section>
+
+    <section class="academy-section" id="academy"><div class="section academy-inner"><div><div class="eyebrow">03 — BUILD YOUR KNOWLEDGE</div><h2>Learn the market.<br><span>Own your decisions.</span></h2><p>Build a foundation in technical analysis before putting capital at risk. Start with the concepts that help traders read price action.</p><a class="button primary" href="#learning-cards">Explore learning topics <span>→</span></a></div><div class="academy-art"><div class="candles"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="art-caption">LEARN • ANALYSE • PRACTISE</div></div></div></section>
+    <section class="section learning-section" id="learning-cards"><div class="eyebrow">START WITH THE FOUNDATIONS</div><div class="learning-grid"><article><span>01</span><h3>Candlesticks</h3><p>Understand candle bodies, wicks, momentum and common patterns.</p></article><article><span>02</span><h3>Support & resistance</h3><p>Learn how to identify areas where price has reacted before.</p></article><article><span>03</span><h3>EMA & RSI</h3><p>Use indicators as context, not as guaranteed buy or sell signals.</p></article><article><span>04</span><h3>Risk management</h3><p>Learn position sizing, stop losses and why protecting capital matters.</p></article></div></section>
+
+    <section class="about-section" id="about"><div class="section about-inner"><div><div class="eyebrow">04 — THE RICHSONWINS APPROACH</div><h2>Trade with a plan.<br><span>Not with emotion.</span></h2></div><p>RICHSONWINS is a learning and market-research platform designed to make technical concepts easier to explore. We believe in patience, risk awareness and independent decision-making.</p></div></section>
+  </main>
+  <footer><div class="footer-main"><a class="brand" href="#home"><span class="brand-mark">RW</span><span>RICHSON<span class="blue">WINS</span><small>MARKET INTELLIGENCE</small></span></a><p>Clarity over hype. Knowledge before risk.</p><a href="mailto:willydante4@gmail.com">Contact: willydante4@gmail.com</a></div><div class="footer-bottom"><span>© <span id="year"></span> RICHSONWINS. All rights reserved.</span><span>Forex and CFD trading involve substantial risk. Educational content only; not financial advice.</span></div></footer>
+  <script src="app.js"></script>
+</body>
+</html>
