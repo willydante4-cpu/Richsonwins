@@ -4,17 +4,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RICHSONWINS AI DIGITS TRADER</title>
+<title>RICHSONWINS AI DIGITS BOT</title>
 <style>
+*{box-sizing:border-box}
 body{margin:0;background:#071426;color:white;font-family:Arial}
-header{text-align:center;padding:25px;background:#102c4b}
-h1{color:#20aaff}
-main{max-width:850px;margin:auto;padding:20px}
-.card{background:#112b46;padding:20px;border-radius:14px;margin:18px 0}
-button{background:#078bea;color:white;border:0;padding:13px 20px;border-radius:8px;cursor:pointer}
+header{text-align:center;background:#102b49;padding:22px}
+h1{color:#28aaff}
+main{max-width:900px;margin:auto;padding:18px}
+.card{background:#112b46;padding:20px;border-radius:13px;margin:15px 0}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}
+.digit{background:#1b4164;padding:15px 4px;text-align:center;border-radius:9px}
+.digit b{font-size:23px;color:#40baff}
+button{padding:13px 17px;border:0;border-radius:8px;background:#168be9;color:white;cursor:pointer}
+.stop{background:#d74747}
 input,select{padding:12px;background:#071426;color:white;border:1px solid #2875a9;border-radius:7px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.muted{color:#a9bfd5}
+.status{color:#44d99b}
 </style>
 </head>
 <body>
@@ -25,12 +29,11 @@ input,select{padding:12px;background:#071426;color:white;border:1px solid #2875a
 <main>
 <div class="card">
 <h2>Market Settings</h2>
-<p>Market</p>
 <select id="market">
 <option>Volatility 10 (1s)</option>
 <option>Volatility 25 (1s)</option>
 </select>
-<p>Trading Strategy</p>
+<p>Strategy</p>
 <select id="strategy">
 <option>Over</option>
 <option>Under</option>
@@ -38,20 +41,22 @@ input,select{padding:12px;background:#071426;color:white;border:1px solid #2875a
 <p>Stake ($)</p>
 <input id="stake" type="number" value="0.35" min="0.35" step="0.01">
 </div>
+
 <div class="card">
-<h2>AI Digits Scanner</h2>
-<p class="muted">Live digit analysis will appear here.</p>
-<div class="grid">
-<div>Last digit: <b id="digit">--</b></div>
-<div>Signal: <b id="signal">WAIT</b></div>
+<h2>Live Digits 0–9</h2>
+<div class="grid" id="digits"></div>
+<p>Last digit: <b id="last">--</b></p>
+<p>Analysis: <b id="analysis">Waiting for live data</b></p>
 </div>
-</div>
+
 <div class="card">
-<h2>Auto Trading</h2>
-<p id="status">Demo mode - Not connected</p>
-<button onclick="startDemo()">Start Demo Scanner</button>
-<button onclick="stopDemo()">Stop Scanner</button>
+<h2>BOT CONTROL CENTER</h2>
+<p class="status" id="status">DEMO MODE - BOT STOPPED</p>
+<button onclick="startBot()">START BOT</button>
+<button class="stop" onclick="stopBot()">STOP BOT</button>
+<p id="message">Waiting to start scanner.</p>
 </div>
+
 <div class="card">
 <h2>Risk Management</h2>
 <p>Maximum loss ($)</p>
@@ -61,12 +66,20 @@ input,select{padding:12px;background:#071426;color:white;border:1px solid #2875a
 </div>
 </main>
 <script>
-function startDemo(){
-document.getElementById('status').textContent=
-'Demo scanner interface ready. Live data connection pending.';
+const digits=document.getElementById("digits");
+for(let i=0;i<10;i++){
+digits.innerHTML+=`<div class="digit"><b>${i}</b><p id="count${i}">0</p><small>Count</small></div>`;
 }
-function stopDemo(){
-document.getElementById('status').textContent='Scanner stopped.';
+let running=false;
+function startBot(){
+running=true;
+document.getElementById("status").textContent="DEMO SCANNER RUNNING";
+document.getElementById("message").textContent="Waiting for Deriv live connection.";
+}
+function stopBot(){
+running=false;
+document.getElementById("status").textContent="BOT STOPPED";
+document.getElementById("message").textContent="Scanner stopped.";
 }
 </script>
 </body>
