@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RICHSONWINS AI DIGITS TRADER</title>
+<style>
+body{margin:0;background:#071426;color:white;font-family:Arial}
+header{text-align:center;padding:25px;background:#102c4b}
+h1{color:#20aaff}
+main{max-width:850px;margin:auto;padding:20px}
+.card{background:#112b46;padding:20px;border-radius:14px;margin:18px 0}
+button{background:#078bea;color:white;border:0;padding:13px 20px;border-radius:8px;cursor:pointer}
+input,select{padding:12px;background:#071426;color:white;border:1px solid #2875a9;border-radius:7px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.muted{color:#a9bfd5}
+</style>
+</head>
+<body>
+<header>
+<h1>RICHSONWINS</h1>
+<p>AI DIGITS AUTO TRADER</p>
+</header>
+<main>
+<div class="card">
+<h2>Market Settings</h2>
+<p>Market</p>
+<select id="market">
+<option>Volatility 10 (1s)</option>
+<option>Volatility 25 (1s)</option>
+</select>
+<p>Trading Strategy</p>
+<select id="strategy">
+<option>Over</option>
+<option>Under</option>
+</select>
+<p>Stake ($)</p>
+<input id="stake" type="number" value="0.35" min="0.35" step="0.01">
+</div>
+<div class="card">
+<h2>AI Digits Scanner</h2>
+<p class="muted">Live digit analysis will appear here.</p>
+<div class="grid">
+<div>Last digit: <b id="digit">--</b></div>
+<div>Signal: <b id="signal">WAIT</b></div>
+</div>
+</div>
+<div class="card">
+<h2>Auto Trading</h2>
+<p id="status">Demo mode - Not connected</p>
+<button onclick="startDemo()">Start Demo Scanner</button>
+<button onclick="stopDemo()">Stop Scanner</button>
+</div>
+<div class="card">
+<h2>Risk Management</h2>
+<p>Maximum loss ($)</p>
+<input type="number" id="loss" value="2">
+<p>Profit target ($)</p>
+<input type="number" id="target" value="3">
+</div>
+</main>
+<script>
+function startDemo(){
+document.getElementById('status').textContent=
+'Demo scanner interface ready. Live data connection pending.';
+}
+function stopDemo(){
+document.getElementById('status').textContent='Scanner stopped.';
+}
+</script>
+</body>
+</html>
