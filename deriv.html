@@ -66,20 +66,95 @@ input,select{padding:12px;background:#071426;color:white;border:1px solid #2875a
 </div>
 </main>
 <script>
-const digits=document.getElementById("digits");
-for(let i=0;i<10;i++){
-digits.innerHTML+=`<div class="digit"><b>${i}</b><p id="count${i}">0</p><small>Count</small></div>`;
+const APP_ID = "35h1A1B9pyaXjTAqW5koA";
+
+const digits = document.getElementById("digits");
+const statusEl = document.getElementById("status");
+const message = document.getElementById("message");
+const last = document.getElementById("last");
+const analysis = document.getElementById("analysis");
+
+let socket = null;
+let running = false;
+let counts = Array(10).fill(0);
+
+function startBot() {
+  if (running) return;
+
+  running = true;
+  counts = Array(10).fill(0);
+
+  for (let i = 0; i < 10; i++) {
+    document.getElementById("count" + i).textContent = "0";
+  }
+
+  statusEl.textContent = "CONNECTING TO DERIV...";
+  message.textContent = "Connecting to live market data...";
+
+  const market = document.getElementById("market").value;
+  const symbol = market.includes("25") ? "1HZ25V" : "1HZ10V";
+
+  socket = new WebSocket(
+    "wss://ws.derivws.com/websockets/v3?app_id=" + APP_ID
+  );
+
+  socket.onopen = () => {
+    if (!running) return;
+    statusEl.textContent = "CONNECTED";
+    message.textContent = "Receiving live digits...";
+    socket.send(JSON.stringify({
+      ticks: symbol,
+      subscribe: 1
+    }));
+  };
+
+  socket.onmessage = (event) => {
+    const data = JSON.parse(event.data);
+
+    if (data.error) {
+      statusEl.textContent = "CONNECTION ERROR";
+      message.textContent = data.error.message;
+      return;
+    }
+
+    if (data.tick) {
+      const quote = data.tick.quote.toFixed(data.tick.pip_size);
+      const digit = Number(quote.slice(-1));
+
+      counts[digit]++;
+      document.getElementById("count" + digit).textContent =
+        counts[digit];
+
+      last.textContent = digit;
+      analysis.textContent =
+        "Live digit received: " + digit;
+    }
+  };
+
+  socket.onclose = () => {
+    if (running) {
+      statusEl.textContent = "DISCONNECTED";
+      message.textContent = "Connection closed. Start again.";
+      running = false;
+    }
+  };
+
+  socket.onerror = () => {
+    statusEl.textContent = "CONNECTION ERROR";
+    message.textContent = "Could not connect to Deriv.";
+  };
 }
-let running=false;
-function startBot(){
-running=true;
-document.getElementById("status").textContent="DEMO SCANNER RUNNING";
-document.getElementById("message").textContent="Waiting for Deriv live connection.";
-}
-function stopBot(){
-running=false;
-document.getElementById("status").textContent="BOT STOPPED";
-document.getElementById("message").textContent="Scanner stopped.";
+
+function stopBot() {
+  running = false;
+
+  if (socket) {
+    socket.close();
+    socket = null;
+  }
+
+  statusEl.textContent = "BOT STOPPED";
+  message.textContent = "Scanner stopped.";
 }
 </script>
 </body>
