@@ -102,9 +102,9 @@ function startBot() {
   const market = document.getElementById("market").value;
   const symbol = market.includes("25") ? "1HZ25V" : "1HZ10V";
 
-  socket = new WebSocket(
-    "wss://ws.derivws.com/websockets/v3?app_id=" + APP_ID
-  );
+socket = new WebSocket(
+  "wss://ws.derivws.com/websockets/v3?app_id=" + APP_ID
+);
 
   
 socket.onopen = () => {
