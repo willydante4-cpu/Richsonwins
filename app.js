@@ -13,7 +13,7 @@ $('scanButton').addEventListener('click', async () => {
   $('scannerStatus').innerHTML = '<i></i> ANALYSING';
   $('scannerResults').innerHTML = '<div class="empty-state"><div class="radar">◎</div><h3>Reading market conditions…</h3><p>Requesting recent candles and preparing technical analysis.</p></div>';
   try {
-    const response = await fetch('/.netlify/functions/scan', {
+    const response = await fetch('/api/scan', {
       method: 'POST', headers: {'Content-Type':'application/json'},
       body: JSON.stringify({ market, interval })
     });
