@@ -106,38 +106,43 @@ function startBot() {
     "wss://ws.derivws.com/websockets/v3?app_id=" + APP_ID
   );
 
-  socket.onopen = () => {
-    if (!running) return;
-    statusEl.textContent = "CONNECTED";
-    message.textContent = "Receiving live digits...";
-    socket.send(JSON.stringify({
-      ticks: symbol,
-      subscribe: 1
-    }));
-  };
+  
+socket.onopen = () => {
+  if (!running) return;
 
-  socket.onmessage = (event) => {
-    const data = JSON.parse(event.data);
+  statusEl.textContent = "CONNECTED";
+  message.textContent = "Requesting live market data...";
 
-    if (data.error) {
-      statusEl.textContent = "CONNECTION ERROR";
-      message.textContent = data.error.message;
-      return;
-    }
+  socket.send(JSON.stringify({
+    ticks: symbol,
+    subscribe: 1,
+    req_id: 1
+  }));
+};
 
-    if (data.tick) {
-      const quote = data.tick.quote.toFixed(data.tick.pip_size);
-      const digit = Number(quote.slice(-1));
 
-      counts[digit]++;
-      document.getElementById("count" + digit).textContent =
-        counts[digit];
+  
+socket.onmessage = (event) => {
+  const data = JSON.parse(event.data);
 
-      last.textContent = digit;
-      analysis.textContent =
-        "Live digit received: " + digit;
-    }
-  };
+  if (data.error) {
+    statusEl.textContent = "DERIV ERROR";
+    message.textContent = data.error.message;
+    return;
+  }
+
+  if (data.msg_type === "tick" && data.tick) {
+    const quote = Number(data.tick.quote).toFixed(data.tick.pip_size);
+    const digit = Number(quote.slice(-1));
+
+    counts[digit]++;
+    document.getElementById("count" + digit).textContent = counts[digit];
+
+    last.textContent = digit;
+    analysis.textContent = "Live digit received: " + digit;
+    message.textContent = "Receiving live digits successfully.";
+  }
+};
 
   socket.onclose = () => {
     if (running) {
