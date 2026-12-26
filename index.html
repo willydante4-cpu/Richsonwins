@@ -1,65 +1,308 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="RICHSONWINS — Forex market insights, trading education and AI-assisted market analysis." />
-  <title>RICHSONWINS | Trade With Clarity</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RICHSONWINS DIGITS TRADER</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#061323;color:#fff;font-family:Arial,sans-serif}
+header{background:#102c49;padding:20px;text-align:center;border-bottom:2px solid #168be9}
+h1{color:#35baff;margin:0}
+header p{color:#a9cce8}
+main{max-width:1100px;margin:auto;padding:16px}
+.card{background:#102944;border:1px solid #214b70;border-radius:12px;padding:17px;margin-bottom:16px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+select,input{background:#071a2d;color:white;border:1px solid #2876a9;padding:12px;border-radius:7px}
+button{border:0;border-radius:7px;padding:12px 18px;color:white;background:#168be9;cursor:pointer;font-weight:bold}
+button:disabled{opacity:.45;cursor:not-allowed}
+.stop{background:#d74646}
+.buy{background:#079b68}
+.sell{background:#d74646}
+.muted{color:#a7c2da}
+.status{color:#45dfa2;font-weight:bold}
+#chart{width:100%;height:280px;display:block;background:#071a2d;border-radius:8px}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.digit{background:#183b5c;padding:12px 4px;text-align:center;border-radius:8px}
+.digit b{font-size:24px;color:#42bdff}
+.digit p{margin:5px 0;font-size:12px;color:#b9d6ec}
+.bar{height:5px;background:#284d6b;border-radius:5px;margin-top:6px;overflow:hidden}
+.fill{height:100%;background:#22b9ff;width:0%}
+.big{font-size:25px;color:#42bdff;font-weight:bold}
+@media(max-width:500px){.grid{grid-template-columns:repeat(2,1fr)}}
+</style>
 </head>
 <body>
-  <div class="announcement">Trade smarter. Learn continuously. Manage your risk.</div>
-  <header class="site-header">
-    <a class="brand" href="#home"><span class="brand-mark">RW</span><span>RICHSON<span class="blue">WINS</span><small>MARKET INTELLIGENCE</small></span></a>
-    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">☰</button>
-    <nav id="mainNav">
-      <a href="#home">Home</a><a href="#scanner">AI Scanner</a><a href="#markets">Markets</a><a href="#academy">Academy</a><a href="#about">About</a>
-      <a class="nav-cta" href="#scanner">Launch scanner <span>↗</span></a>
-    </nav>
-  </header>
+<header>
+<h1>RICHSONWINS</h1>
+<p>LIVE DIGITS TRADING TERMINAL</p>
+</header>
+<main>
 
-  <main>
-    <section class="hero" id="home">
-      <div class="hero-glow"></div>
-      <div class="hero-copy">
-        <div class="eyebrow"><span class="pulse"></span> MARKET INTELLIGENCE FOR EVERY TRADER</div>
-        <h1>See the market.<br><span>Find your edge.</span></h1>
-        <p class="hero-lead">Explore forex markets, understand price action and make more informed trading decisions with RICHSONWINS.</p>
-        <div class="hero-actions"><a class="button primary" href="#scanner">Explore AI scanner <span>→</span></a><a class="button ghost" href="#academy">Start learning</a></div>
-        <div class="hero-proof"><div class="proof-icon">✦</div><p><strong>Clarity over hype.</strong><br><span>Analysis is educational, not a promise of profit.</span></p></div>
-      </div>
-      <div class="hero-visual">
-        <div class="visual-frame"><img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=85" alt="Luxury sports car" /><div class="visual-shade"></div><div class="visual-label"><span>RICHSONWINS</span><b>DRIVE YOUR OWN EDGE.</b></div><div class="chart-float"><div class="float-top"><span>XAUUSD</span><span class="live-dot">● MARKET VIEW</span></div><div class="float-price">Gold market <span>↗</span></div><svg viewBox="0 0 300 85" role="img" aria-label="Decorative rising market chart"><defs><linearGradient id="area" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#278bff" stop-opacity=".35"/><stop offset="1" stop-color="#278bff" stop-opacity="0"/></linearGradient></defs><path d="M0 68 L22 60 39 64 56 44 75 51 91 34 111 42 130 25 148 34 168 20 187 30 206 12 224 23 244 9 263 18 282 4 300 10 L300 85 L0 85Z" fill="url(#area)"/><polyline points="0,68 22,60 39,64 56,44 75,51 91,34 111,42 130,25 148,34 168,20 187,30 206,12 224,23 244,9 263,18 282,4 300,10" fill="none" stroke="#55aaff" stroke-width="2.5"/></svg><div class="float-bottom"><span>Illustrative market visual</span><span>RICHSONWINS</span></div></div></div>
-      </div>
-      <div class="hero-bottom"><span>01 / MARKET EDUCATION</span><span>BUILT FOR THE CURIOUS TRADER</span><span>SCROLL TO EXPLORE ↓</span></div>
-    </section>
+<div class="card">
+<h2>Market Settings</h2>
+<div class="row">
+<select id="market">
+<option value="1HZ10V">Volatility 10 (1s)</option>
+<option value="1HZ25V">Volatility 25 (1s)</option>
+</select>
+<button onclick="startScanner()">START SCANNER</button>
+<button class="stop" onclick="stopScanner()">STOP</button>
+</div>
+<p class="muted">Market: <b id="marketName">Volatility 10 (1s)</b></p>
+<p class="status" id="status">SCANNER STOPPED</p>
+</div>
 
-    <section class="ticker-strip" aria-label="Markets covered"><span>MARKETS TO EXPLORE</span><b>XAUUSD <i>GOLD</i></b><b>EURUSD <i>EURO / USD</i></b><b>GBPUSD <i>GBP / USD</i></b><b>USDJPY <i>USD / JPY</i></b></section>
+<div class="card">
+<h2>Live Market Chart</h2>
+<div class="row">
+<div>LIVE PRICE: <span class="big" id="price">--</span></div>
+<div>LAST DIGIT: <span class="big" id="last">--</span></div>
+</div>
+<canvas id="chart"></canvas>
+<p class="muted" id="chartStatus">Waiting for market data...</p>
+</div>
 
-    <section class="section scanner-section" id="scanner">
-      <div class="section-heading"><div><div class="eyebrow">01 — INTELLIGENT MARKET RESEARCH</div><h2>Meet your <span>AI scanner.</span></h2></div><p>Scan selected forex markets for technical conditions, then review an AI-generated explanation. Always verify the setup before trading.</p></div>
-      <div class="scanner-shell">
-        <div class="scanner-top"><div><span class="scanner-icon">✳</span><div><strong>RICHSONWINS AUTO SCANNER</strong><small>TECHNICAL MARKET ANALYSIS</small></div></div><span class="status-pill" id="scannerStatus"><i></i> SETUP REQUIRED</span></div>
-        <div class="scanner-controls"><label>MARKET<select id="marketSelect"><option value="XAU/USD">XAUUSD — Gold</option><option value="EUR/USD">EURUSD — Euro / US Dollar</option><option value="GBP/USD">GBPUSD — Pound / US Dollar</option><option value="USD/JPY">USDJPY — US Dollar / Yen</option></select></label><label>TIMEFRAME<select id="timeframeSelect"><option value="15min">15 MINUTES</option><option value="1h" selected>1 HOUR</option><option value="4h">4 HOURS</option><option value="1day">1 DAY</option></select></label><button class="button primary scan-button" id="scanButton">Scan market <span>↗</span></button></div>
-        <div class="scanner-results" id="scannerResults"><div class="empty-state"><div class="radar">◎</div><h3>Your market desk is ready.</h3><p>Choose a market and timeframe, then scan to request live data and AI-assisted analysis.</p><small>Live scanning activates after the secure API setup in the deployment guide.</small></div></div>
-        <div class="scanner-foot"><span>◈ Analysis is informational only.</span><span>Never risk money you cannot afford to lose.</span></div>
-      </div>
-      <div class="feature-grid"><article class="feature-card"><span>01</span><h3>Trend context</h3><p>Review EMA direction and momentum to understand the broader market picture.</p></article><article class="feature-card"><span>02</span><h3>Key price areas</h3><p>See estimated support and resistance zones calculated from recent candles.</p></article><article class="feature-card"><span>03</span><h3>Risk awareness</h3><p>Understand invalidation and volatility before considering any trade idea.</p></article></div>
-    </section>
+<div class="card">
+<h2>Live Digits 0–9</h2>
+<div class="grid" id="digits"></div>
+<p>Total live ticks: <b id="total">0</b></p>
+<p>Most frequent digit: <b id="topDigit">--</b></p>
+</div>
 
-    <section class="section markets-section" id="markets"><div class="section-heading"><div><div class="eyebrow">02 — FOLLOW THE BIG PICTURE</div><h2>Markets worth <span>watching.</span></h2></div><p>Use the scanner to review these instruments. Market conditions change quickly and no instrument is always a good opportunity.</p></div>
-      <div class="market-grid"><article class="market-card"><div class="market-symbol">AU</div><div><h3>Gold</h3><p>XAU / USD</p></div><span class="market-arrow">↗</span></article><article class="market-card"><div class="market-symbol">€</div><div><h3>Euro / US Dollar</h3><p>EUR / USD</p></div><span class="market-arrow">↗</span></article><article class="market-card"><div class="market-symbol">£</div><div><h3>Pound / US Dollar</h3><p>GBP / USD</p></div><span class="market-arrow">↗</span></article><article class="market-card"><div class="market-symbol">¥</div><div><h3>US Dollar / Yen</h3><p>USD / JPY</p></div><span class="market-arrow">↗</span></article></div>
-    </section>
+<div class="card">
+<h2>Deriv Account</h2>
+<p id="accountStatus" class="muted">Account not connected.</p>
+<button disabled>CONNECT DERIV ACCOUNT</button>
+<p class="muted">Account authorization setup is required before enabling this feature.</p>
+</div>
 
-    <section class="academy-section" id="academy"><div class="section academy-inner"><div><div class="eyebrow">03 — BUILD YOUR KNOWLEDGE</div><h2>Learn the market.<br><span>Own your decisions.</span></h2><p>Build a foundation in technical analysis before putting capital at risk. Start with the concepts that help traders read price action.</p><a class="button primary" href="#learning-cards">Explore learning topics <span>→</span></a></div><div class="academy-art"><div class="candles"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="art-caption">LEARN • ANALYSE • PRACTISE</div></div></div></section>
-    <section class="section learning-section" id="learning-cards"><div class="eyebrow">START WITH THE FOUNDATIONS</div><div class="learning-grid"><article><span>01</span><h3>Candlesticks</h3><p>Understand candle bodies, wicks, momentum and common patterns.</p></article><article><span>02</span><h3>Support & resistance</h3><p>Learn how to identify areas where price has reacted before.</p></article><article><span>03</span><h3>EMA & RSI</h3><p>Use indicators as context, not as guaranteed buy or sell signals.</p></article><article><span>04</span><h3>Risk management</h3><p>Learn position sizing, stop losses and why protecting capital matters.</p></article></div></section>
+<div class="card">
+<h2>Manual Trading</h2>
+<p class="muted">BUY and SELL will be enabled after secure Deriv account connection.</p>
+<div class="row">
+<button class="buy" disabled>BUY</button>
+<button class="sell" disabled>SELL</button>
+</div>
+<p class="muted">No trades are placed by this scanner.</p>
+</div>
 
-    <section class="about-section" id="about"><div class="section about-inner"><div><div class="eyebrow">04 — THE RICHSONWINS APPROACH</div><h2>Trade with a plan.<br><span>Not with emotion.</span></h2></div><p>RICHSONWINS is a learning and market-research platform designed to make technical concepts easier to explore. We believe in patience, risk awareness and independent decision-making.</p></div></section>
-  </main>
-  <footer><div class="footer-main"><a class="brand" href="#home"><span class="brand-mark">RW</span><span>RICHSON<span class="blue">WINS</span><small>MARKET INTELLIGENCE</small></span></a><p>Clarity over hype. Knowledge before risk.</p><a href="mailto:willydante4@gmail.com">Contact: willydante4@gmail.com</a></div><div class="footer-bottom"><span>© <span id="year"></span> RICHSONWINS. All rights reserved.</span><span>Forex and CFD trading involve substantial risk. Educational content only; not financial advice.</span></div></footer>
-  <script src="app.js"></script>
+</main>
+<script>
+const digitsBox=document.getElementById("digits");
+const statusEl=document.getElementById("status");
+const priceEl=document.getElementById("price");
+const lastEl=document.getElementById("last");
+const totalEl=document.getElementById("total");
+const topEl=document.getElementById("topDigit");
+const canvas=document.getElementById("chart");
+const ctx=canvas.getContext("2d");
+
+let socket=null;
+let running=false;
+let counts=Array(10).fill(0);
+let total=0;
+let prices=[];
+let lastPrice=null;
+
+for(let i=0;i<10;i++){
+ const box=document.createElement("div");
+ box.className="digit";
+ box.innerHTML='<b>'+i+'</b><p>Count: <span id="count'+i+'">0</span></p><p><span id="percent'+i+'">0.0</span>%</p><div class="bar"><div class="fill" id="bar'+i+'"></div></div>';
+ digitsBox.appendChild(box);
+}
+
+function resizeChart(){
+ const ratio=window.devicePixelRatio||1;
+ const width=canvas.clientWidth;
+ const height=canvas.clientHeight;
+ canvas.width=width*ratio;
+ canvas.height=height*ratio;
+ ctx.setTransform(ratio,0,0,ratio,0,0);
+ drawChart();
+}
+
+function drawChart(){
+ const w=canvas.clientWidth;
+ const h=canvas.clientHeight;
+ ctx.clearRect(0,0,w,h);
+
+ ctx.strokeStyle="#183b58";
+ ctx.lineWidth=1;
+ for(let i=1;i<5;i++){
+  const y=h*i/5;
+  ctx.beginPath();
+  ctx.moveTo(0,y);
+  ctx.lineTo(w,y);
+  ctx.stroke();
+ }
+
+ if(prices.length<2){
+  ctx.fillStyle="#9bbbd4";
+  ctx.font="14px Arial";
+  ctx.fillText("Waiting for live price movement...",15,30);
+  return;
+ }
+
+ const min=Math.min(...prices);
+ const max=Math.max(...prices);
+ const range=max-min||0.00001;
+ const points=prices.map((p,i)=>({
+  x:i*(w-20)/(prices.length-1)+10,
+  y:h-15-((p-min)/range)*(h-30)
+ }));
+
+ ctx.beginPath();
+ points.forEach((p,i)=>{
+  if(i===0)ctx.moveTo(p.x,p.y);
+  else ctx.lineTo(p.x,p.y);
+ });
+ ctx.strokeStyle="#29baff";
+ ctx.lineWidth=2.5;
+ ctx.stroke();
+
+ const end=points[points.length-1];
+ ctx.beginPath();
+ ctx.arc(end.x,end.y,6,0,Math.PI*2);
+ ctx.fillStyle="#ffffff";
+ ctx.fill();
+ ctx.beginPath();
+ ctx.arc(end.x,end.y,11,0,Math.PI*2);
+ ctx.strokeStyle="#29baff";
+ ctx.stroke();
+}
+
+function updateDigits(digit){
+ counts[digit]++;
+ total++;
+ totalEl.textContent=total;
+
+ for(let i=0;i<10;i++){
+  document.getElementById("count"+i).textContent=counts[i];
+  const pct=total?(counts[i]/total*100):0;
+  document.getElementById("percent"+i).textContent=pct.toFixed(1);
+  document.getElementById("bar"+i).style.width=pct+"%";
+ }
+
+ const highest=Math.max(...counts);
+ topEl.textContent=counts.indexOf(highest);
+}
+
+function startScanner(){
+ if(running)return;
+
+ if(socket){
+  socket.close();
+  socket=null;
+ }
+
+ running=true;
+ counts=Array(10).fill(0);
+ total=0;
+ prices=[];
+ lastPrice=null;
+ totalEl.textContent="0";
+ topEl.textContent="--";
+ priceEl.textContent="--";
+ lastEl.textContent="--";
+
+ for(let i=0;i<10;i++){
+  document.getElementById("count"+i).textContent="0";
+  document.getElementById("percent"+i).textContent="0.0";
+  document.getElementById("bar"+i).style.width="0%";
+ }
+
+ const symbol=document.getElementById("market").value;
+ const marketName=document.getElementById("market").selectedOptions[0].text;
+ document.getElementById("marketName").textContent=marketName;
+
+ statusEl.textContent="CONNECTING TO DERIV...";
+ document.getElementById("chartStatus").textContent="Connecting to live prices...";
+
+ socket=new WebSocket("wss://api.derivws.com/trading/v1/options/ws/public");
+
+ socket.onopen=()=>{
+  if(!running)return;
+  statusEl.textContent="CONNECTED - WAITING FOR TICKS";
+  socket.send(JSON.stringify({
+   ticks_history:symbol,
+   count:100,
+   end:"latest",
+   style:"ticks",
+   req_id:1
+  }));
+  socket.send(JSON.stringify({
+   ticks:symbol,
+   subscribe:1,
+   req_id:2
+  }));
+ };
+
+ socket.onmessage=(event)=>{
+  const data=JSON.parse(event.data);
+
+  if(data.error){
+   statusEl.textContent="DERIV ERROR";
+   document.getElementById("chartStatus").textContent=data.error.message;
+   return;
+  }
+
+  if(data.history && data.history.prices){
+   prices=data.history.prices.map(Number).slice(-100);
+   drawChart();
+  }
+
+  if(data.msg_type==="tick" && data.tick){
+   const quote=Number(data.tick.quote);
+   const precision=Number(data.tick.pip_size);
+   const formatted=quote.toFixed(precision);
+   const digit=Number(formatted.slice(-1));
+
+   lastPrice=quote;
+   prices.push(quote);
+   if(prices.length>100)prices.shift();
+
+   priceEl.textContent=formatted;
+   lastEl.textContent=digit;
+   updateDigits(digit);
+   drawChart();
+
+   statusEl.textContent="LIVE MARKET DATA";
+   document.getElementById("chartStatus").textContent="Receiving live market prices.";
+  }
+ };
+
+ socket.onerror=()=>{
+  statusEl.textContent="CONNECTION ERROR";
+  document.getElementById("chartStatus").textContent="Could not connect. Check internet and try again.";
+ };
+
+ socket.onclose=()=>{
+  if(running){
+   statusEl.textContent="DISCONNECTED";
+   running=false;
+  }
+ };
+}
+
+function stopScanner(){
+ running=false;
+ if(socket){
+  socket.close();
+  socket=null;
+ }
+ statusEl.textContent="SCANNER STOPPED";
+ document.getElementById("chartStatus").textContent="Scanner stopped.";
+}
+
+document.getElementById("market").addEventListener("change",()=>{
+ document.getElementById("marketName").textContent=
+ document.getElementById("market").selectedOptions[0].text;
+});
+
+window.addEventListener("resize",resizeChart);
+resizeChart();
+</script>
 </body>
 </html>
