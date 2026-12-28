@@ -10,7 +10,11 @@
 </head>
 <body>
 <header><h1>RICHSONWINS</h1><p>AI DIGITS LIVE MARKET SCANNER</p><a class="back" href="/">← Back to RICHSONWINS Home / Forex Scanner</a></header>
-<main>
+<main><div class="card">
+  <h2>DERIV ACCOUNT</h2>
+  <button onclick="connectDeriv()">CONNECT DERIV ACCOUNT</button>
+  <p id="accountStatus">Account not connected</p>
+</div>
 <div class="card"><h2>Market Settings</h2><select id="market"><option>Volatility 10 (1s)</option><option>Volatility 25 (1s)</option></select><p>Strategy</p><select id="strategy"><option>Over</option><option>Under</option></select><p>Stake ($)</p><input id="stake" type="number" value="0.35" min="0.35" step="0.01"></div>
 <div class="card"><h2>Live Digits 0–9</h2><div class="grid" id="digits"></div><p>Last digit: <b id="last">--</b></p><p>Analysis: <b id="analysis">Waiting for live data</b></p></div>
 <div class="card"><h2>LIVE DATA CONTROL</h2><p class="status" id="status">PUBLIC LIVE DATA - STOPPED</p><button onclick="startBot()">START LIVE DATA</button> <button class="stop" onclick="stopBot()">STOP</button><p id="message">Waiting to start scanner.</p><p style="color:#e5c17c;font-size:12px">Live digit counts describe observed ticks only; they do not predict the next digit or place trades.</p></div>
@@ -83,6 +87,17 @@ function updateDigits(){
  }
 }
 function stopBot(){running=false;if(socket){socket.close();socket=null}statusEl.textContent="LIVE DATA STOPPED";message.textContent="Scanner stopped."}
-</script>
+</script>function connectDeriv(){
+ const redirectUri = "https://richsonwins.pages.dev/oauth/callback";
+ const authUrl = "https://auth.deriv.com/oauth2/auth"
+  + "?response_type=code"
+  + "&client_id=" + encodeURIComponent(APP_ID)
+  + "&redirect_uri=" + encodeURIComponent(redirectUri)
+  + "&scope=trade"
+  + "&code_challenge_method=S256";
+
+ message.textContent = "Opening Deriv login...";
+ window.location.href = authUrl;
+}
 </body>
 </html>
