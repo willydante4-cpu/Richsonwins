@@ -87,7 +87,15 @@ function updateDigits(){
  }
 }
 function stopBot(){running=false;if(socket){socket.close();socket=null}statusEl.textContent="LIVE DATA STOPPED";message.textContent="Scanner stopped."}
-</script>function connectDeriv(){
+function connectDeriv(){
+ message.textContent = "Deriv OAuth setup is being completed.";
+ document.getElementById("accountStatus").textContent =
+ "Account connection setup pending";
+}
+</script>
+</body>
+</html>
+}function connectDeriv(){
  const redirectUri = "https://richsonwins.pages.dev/oauth/callback";
  const authUrl = "https://auth.deriv.com/oauth2/auth"
   + "?response_type=code"
@@ -99,5 +107,19 @@ function stopBot(){running=false;if(socket){socket.close();socket=null}statusEl.
  message.textContent = "Opening Deriv login...";
  window.location.href = authUrl;
 }
+  function connectDeriv(){
+ const redirectUri = "https://richsonwins.pages.dev/oauth/callback";
+ const authUrl = "https://auth.deriv.com/oauth2/auth"
+  + "?response_type=code"
+  + "&client_id=" + encodeURIComponent(APP_ID)
+  + "&redirect_uri=" + encodeURIComponent(redirectUri)
+  + "&scope=trade"
+  + "&code_challenge_method=S256";
+
+ message.textContent = "Opening Deriv login...";
+ window.location.href = authUrl;
+</script>}
 </body>
 </html>
+
+
