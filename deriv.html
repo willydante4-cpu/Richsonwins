@@ -17,7 +17,7 @@
 <div class="card"><h2>Risk Management (display only)</h2><p>Maximum loss ($)</p><input type="number" id="loss" value="2"><p>Profit target ($)</p><input type="number" id="target" value="3"><p style="color:#a9bfd8;font-size:12px">These settings do not enforce account-level limits. No automatic trades are placed.</p></div>
 </main>
 <script>
-const APP_ID = "35h1A1B9pyaXjTAqW5koA";
+const APP_ID = "35ltEM7n5ErgvxKg9Zv0W";
 const digits = document.getElementById("digits"), statusEl = document.getElementById("status"), message = document.getElementById("message"), last = document.getElementById("last"), analysis = document.getElementById("analysis");
 let socket = null, running = false, counts = Array(10).fill(0);
 for(let i=0;i<10;i++){const box=document.createElement("div");box.className="digit";box.innerHTML=`<b>${i}</b><p>Count: <span id="count${i}">0</span></p>`;digits.appendChild(box)}
