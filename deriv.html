@@ -88,7 +88,7 @@ function updateDigits(){
 }
 function stopBot(){running=false;if(socket){socket.close();socket=null}statusEl.textContent="LIVE DATA STOPPED";message.textContent="Scanner stopped."}
 function connectDeriv(){
-  window.location.href = "/oauth/login";
+  window.location.href = "/api/oauth/login";
 }
 </script>
 </body>
