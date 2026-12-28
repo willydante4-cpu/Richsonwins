@@ -88,9 +88,7 @@ function updateDigits(){
 }
 function stopBot(){running=false;if(socket){socket.close();socket=null}statusEl.textContent="LIVE DATA STOPPED";message.textContent="Scanner stopped."}
 function connectDeriv(){
- message.textContent = "Deriv OAuth setup is being completed.";
- document.getElementById("accountStatus").textContent =
- "Account connection setup pending";
+  window.location.href = "/oauth/login";
 }
 </script>
 </body>
