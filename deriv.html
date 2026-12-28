@@ -21,7 +21,67 @@ const APP_ID = "35h1A1B9pyaXjTAqW5koA";
 const digits = document.getElementById("digits"), statusEl = document.getElementById("status"), message = document.getElementById("message"), last = document.getElementById("last"), analysis = document.getElementById("analysis");
 let socket = null, running = false, counts = Array(10).fill(0);
 for(let i=0;i<10;i++){const box=document.createElement("div");box.className="digit";box.innerHTML=`<b>${i}</b><p>Count: <span id="count${i}">0</span></p>`;digits.appendChild(box)}
-function startBot(){if(running)return;running=true;counts=Array(10).fill(0);for(let i=0;i<10;i++)document.getElementById("count"+i).textContent="0";statusEl.textContent="CONNECTING TO DERIV...";message.textContent="Connecting to public live market data...";const symbol=document.getElementById("market").value.includes("25")?"1HZ25V":"1HZ10V";socket=new WebSocket("wss://api.derivws.com/trading/v1/options/ws/public");socket.onopen=()=>{if(!running)return;statusEl.textContent="CONNECTED";message.textContent="Requesting live market data...";socket.send(JSON.stringify({ticks:symbol,subscribe:1,req_id:1}))};socket.onmessage=(event)=>{const data=JSON.parse(event.data);if(data.error){statusEl.textContent="DERIV ERROR";message.textContent=data.error.message;return}if(data.msg_type==="tick"&&data.tick){const quote=Number(data.tick.quote).toFixed(data.tick.pip_size);const digit=Number(quote.slice(-1));counts[digit]++;document.getElementById("count"+digit).textContent=counts[digit];last.textContent=digit;analysis.textContent="Live digit received: "+digit;message.textContent="Receiving live digits successfully."}};socket.onclose=()=>{if(running){statusEl.textContent="DISCONNECTED";message.textContent="Connection closed. Start again.";running=false}};socket.onerror=()=>{statusEl.textContent="CONNECTION ERROR";message.textContent="Could not connect to Deriv."}}
+function startBot(){
+ if(running)return;
+ running=true;
+ counts=Array(10).fill(0);
+ const symbol=document.getElementById("market").value.includes("25")?"1HZ25V":"1HZ10V";
+ statusEl.textContent="CONNECTING...";
+ message.textContent="Loading 100 historical ticks...";
+ socket=new WebSocket("wss://api.derivws.com/trading/v1/options/ws/public");
+
+ socket.onopen=()=>{
+  socket.send(JSON.stringify({
+   ticks_history:symbol,
+   count:100,
+   end:"latest",
+   style:"ticks",
+   subscribe:1,
+   req_id:1
+  }));
+ };
+
+ socket.onmessage=(event)=>{
+  const data=JSON.parse(event.data);
+  if(data.error){
+   message.textContent=data.error.message;
+   return;
+  }
+
+  if(data.history && data.history.prices){
+   counts=Array(10).fill(0);
+   data.history.prices.forEach(price=>{
+    const digit=Number(Number(price).toFixed(2).slice(-1));
+    counts[digit]++;
+   });
+   updateDigits();
+   statusEl.textContent="CONNECTED - LIVE";
+  }
+
+  if(data.tick){
+   const quote=Number(data.tick.quote).toFixed(data.tick.pip_size);
+   const digit=Number(quote.slice(-1));
+   counts[digit]++;
+   last.textContent=digit;
+   updateDigits();
+  }
+ };
+ socket.onerror=()=>{
+  statusEl.textContent="CONNECTION ERROR";
+ };
+ socket.onclose=()=>{
+  running=false;
+  statusEl.textContent="DISCONNECTED";
+ };
+}
+
+function updateDigits(){
+ const total=counts.reduce((a,b)=>a+b,0);
+ for(let i=0;i<10;i++){
+  document.getElementById("count"+i).textContent=
+   total?((counts[i]/total)*100).toFixed(1)+"%":"0%";
+ }
+}
 function stopBot(){running=false;if(socket){socket.close();socket=null}statusEl.textContent="LIVE DATA STOPPED";message.textContent="Scanner stopped."}
 </script>
 </body>
