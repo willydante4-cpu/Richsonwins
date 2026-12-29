@@ -93,31 +93,6 @@ function connectDeriv(){
 </script>
 </body>
 </html>
-}function connectDeriv(){
- const redirectUri = "https://richsonwins.pages.dev/oauth/callback";
- const authUrl = "https://auth.deriv.com/oauth2/auth"
-  + "?response_type=code"
-  + "&client_id=" + encodeURIComponent(APP_ID)
-  + "&redirect_uri=" + encodeURIComponent(redirectUri)
-  + "&scope=trade"
-  + "&code_challenge_method=S256";
 
- message.textContent = "Opening Deriv login...";
- window.location.href = authUrl;
-}
-  function connectDeriv(){
- const redirectUri = "https://richsonwins.pages.dev/oauth/callback";
- const authUrl = "https://auth.deriv.com/oauth2/auth"
-  + "?response_type=code"
-  + "&client_id=" + encodeURIComponent(APP_ID)
-  + "&redirect_uri=" + encodeURIComponent(redirectUri)
-  + "&scope=trade"
-  + "&code_challenge_method=S256";
-
- message.textContent = "Opening Deriv login...";
- window.location.href = authUrl;
-</script>}
-</body>
-</html>
 
 
